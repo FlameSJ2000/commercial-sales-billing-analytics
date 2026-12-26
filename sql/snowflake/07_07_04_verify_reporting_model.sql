@@ -1,0 +1,11 @@
+-- Set execution context
+USE ROLE SYSADMIN;
+USE WAREHOUSE COMMERCIAL_WH;
+USE DATABASE COMMERCIAL_ANALYTICS_DB;
+USE SCHEMA DBT_DEV_MARTS;
+
+-- Verify invoice-level reporting columns
+DESCRIBE TABLE FCT_INVOICES;
+
+-- Verify date dimension columns
+DESCRIBE TABLE DIM_DATE;

@@ -1,0 +1,114 @@
+version: 2
+
+sources:
+  - name: wwi
+    description: Source data extracted from Microsoft WideWorldImporters SQL Server OLTP database.
+    database: COMMERCIAL_ANALYTICS_DB
+    schema: RAW
+
+    tables:
+      - name: customers
+        identifier: CUSTOMERS
+        description: One row per customer.
+        columns:
+          - name: CUSTOMER_ID
+            description: Primary key.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: BILL_TO_CUSTOMER_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('wwi', 'customers')
+                    field: CUSTOMER_ID
+
+      - name: orders
+        identifier: ORDERS
+        description: One row per sales order.
+        columns:
+          - name: ORDER_ID
+            description: Primary key.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: CUSTOMER_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('wwi', 'customers')
+                    field: CUSTOMER_ID
+
+          - name: BACKORDER_ORDER_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('wwi', 'orders')
+                    field: ORDER_ID
+
+      - name: order_lines
+        identifier: ORDER_LINES
+        description: One row per sales order line.
+        columns:
+          - name: ORDER_LINE_ID
+            description: Primary key.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: ORDER_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('wwi', 'orders')
+                    field: ORDER_ID
+
+      - name: invoices
+        identifier: INVOICES
+        description: One row per invoice.
+        columns:
+          - name: INVOICE_ID
+            description: Primary key.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: ORDER_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('wwi', 'orders')
+                    field: ORDER_ID
+
+          - name: CUSTOMER_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('wwi', 'customers')
+                    field: CUSTOMER_ID
+
+          - name: BILL_TO_CUSTOMER_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('wwi', 'customers')
+                    field: CUSTOMER_ID
+
+      - name: invoice_lines
+        identifier: INVOICE_LINES
+        description: One row per invoice line.
+        columns:
+          - name: INVOICE_LINE_ID
+            description: Primary key.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: INVOICE_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('wwi', 'invoices')
+                    field: INVOICE_ID

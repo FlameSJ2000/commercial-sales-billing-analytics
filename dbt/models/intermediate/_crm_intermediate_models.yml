@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: int_crm__opportunity_order_detail
+    description: One row per mapped WWI order linked to a Salesforce opportunity.
+
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_salesforce__opportunities')
+                field: opportunity_id
+
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: mapped_customer_id
+        data_tests:
+          - not_null
+
+      - name: billing_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - INVOICED
+                  - UNINVOICED
+
+  - name: int_crm__opportunity_order_summary
+    description: One row per mapped Salesforce opportunity with aggregated WWI billing metrics.
+
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: mapped_order_count
+        data_tests:
+          - not_null
+
+      - name: invoiced_order_count
+        data_tests:
+          - not_null
+
+      - name: uninvoiced_order_count
+        data_tests:
+          - not_null
+
+      - name: mapped_order_value_excl_tax
+        data_tests:
+          - not_null
+
+      - name: mapped_invoice_value_excl_tax
+        data_tests:
+          - not_null

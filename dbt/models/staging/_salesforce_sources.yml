@@ -1,0 +1,56 @@
+version: 2
+
+sources:
+  - name: salesforce
+    database: COMMERCIAL_ANALYTICS_DB
+    schema: RAW
+    description: Simulated Salesforce CRM source data for portfolio integration.
+
+    tables:
+      - name: accounts
+        identifier: SALESFORCE_ACCOUNTS
+        description: One row per Salesforce account.
+
+        columns:
+          - name: account_id
+            data_tests:
+              - not_null
+              - unique
+
+          - name: account_name
+            data_tests:
+              - not_null
+
+      - name: opportunities
+        identifier: SALESFORCE_OPPORTUNITIES
+        description: One row per Salesforce opportunity.
+
+        columns:
+          - name: opportunity_id
+            data_tests:
+              - not_null
+              - unique
+
+          - name: opportunity_name
+            data_tests:
+              - not_null
+
+          - name: account_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('salesforce', 'accounts')
+                    field: account_id
+
+          - name: stage
+            data_tests:
+              - not_null
+
+          - name: amount
+            data_tests:
+              - not_null
+
+          - name: close_date
+            data_tests:
+              - not_null

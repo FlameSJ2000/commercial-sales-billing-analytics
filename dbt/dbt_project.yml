@@ -1,0 +1,30 @@
+name: commercial_sales_billing_analytics
+version: "1.0.0"
+config-version: 2
+
+profile: commercial_sales_billing_analytics
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  commercial_sales_billing_analytics:
+    staging:
+      +schema: STAGING
+      +materialized: view
+
+    intermediate:
+      +schema: INTERMEDIATE
+      +materialized: view
+
+    marts:
+      +schema: MARTS
+      +materialized: table

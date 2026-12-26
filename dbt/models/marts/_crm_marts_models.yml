@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: fct_opportunity_billing
+    description: One row per Salesforce opportunity, including opportunities without mapped WWI orders.
+
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_salesforce__opportunities')
+                field: opportunity_id
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+      - name: account_id
+        data_tests:
+          - not_null
+
+      - name: close_date
+        data_tests:
+          - not_null
+
+      - name: opportunity_amount
+        data_tests:
+          - not_null
+
+      - name: mapped_order_count
+        data_tests:
+          - not_null
+
+      - name: opportunity_mapping_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Closed Won without a mapped WWI order
+                  - Closed Won with a mapped WWI order
+                  - Closed Lost
+                  - Open Opportunity
+
+      - name: crm_billing_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - NO_MAPPED_ORDERS
+                  - ALL_ORDERS_INVOICED
+                  - ALL_ORDERS_UNINVOICED
+                  - MIXED_BILLING_STATUS
+
+  - name: fct_crm_order_billing
+    description: One row per WWI order linked to a Salesforce opportunity.
+
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('fct_order_billing')
+                field: order_id
+
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_opportunity_billing')
+                field: opportunity_id
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+      - name: billing_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - INVOICED
+                  - UNINVOICED
+
+      - name: order_value_excl_tax
+        data_tests:
+          - not_null
+
+      - name: invoice_value_excl_tax
+        data_tests:
+          - not_null

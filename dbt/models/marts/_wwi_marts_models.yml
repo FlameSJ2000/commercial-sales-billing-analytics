@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Customer dimension with one row per customer.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: bill_to_customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+  - name: dim_date
+    description: Calendar dimension covering full years 2013 to 2016.
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: calendar_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_order_billing
+    description: Sales orders and billing metrics with one row per order.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+      - name: order_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: expected_delivery_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: billing_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - INVOICED
+                  - UNINVOICED
+                  - CREDIT_NOTE_ONLY
+
+  - name: fct_invoices
+    description: Billing and profitability metrics with one row per invoice.
+    columns:
+      - name: invoice_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__orders')
+                field: order_id
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+      - name: bill_to_customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+      - name: invoice_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: is_credit_note
+        data_tests:
+          - not_null

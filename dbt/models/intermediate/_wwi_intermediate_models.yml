@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: int_wwi__order_line_summary
+    description: Order line metrics aggregated to one row per order.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__orders')
+                field: order_id
+
+  - name: int_wwi__invoice_line_summary
+    description: Invoice line metrics aggregated to one row per invoice.
+    columns:
+      - name: invoice_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__invoices')
+                field: invoice_id
+
+  - name: int_wwi__invoices_by_order
+    description: Invoice metrics aggregated to one row per invoiced order.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__orders')
+                field: order_id
+
+  - name: int_wwi__order_billing_status
+    description: Order-to-invoice reconciliation with one row per sales order.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__orders')
+                field: order_id
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__customers')
+                field: customer_id
+
+      - name: billing_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - INVOICED
+                  - UNINVOICED
+                  - CREDIT_NOTE_ONLY

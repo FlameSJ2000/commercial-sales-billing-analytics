@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: crm_mapping
+    database: COMMERCIAL_ANALYTICS_DB
+    schema: RAW
+    description: Manually curated cross-system mappings for the portfolio demonstration.
+
+    tables:
+      - name: account_customer_map
+        identifier: CRM_ACCOUNT_CUSTOMER_MAP
+        description: One-to-one Salesforce account to WWI customer mapping.
+
+        columns:
+          - name: account_id
+            data_tests:
+              - not_null
+              - unique
+              - relationships:
+                  arguments:
+                    to: source('salesforce', 'accounts')
+                    field: account_id
+
+          - name: customer_id
+            data_tests:
+              - not_null
+              - unique
+
+      - name: opportunity_order_map
+        identifier: CRM_OPPORTUNITY_ORDER_MAP
+        description: One-to-many Salesforce opportunity to WWI order mapping.
+
+        columns:
+          - name: opportunity_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('salesforce', 'opportunities')
+                    field: opportunity_id
+
+          - name: order_id
+            data_tests:
+              - not_null
+              - unique

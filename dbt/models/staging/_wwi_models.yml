@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: stg_wwi__customers
+    description: One row per customer.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: bill_to_customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__customers')
+                field: customer_id
+
+  - name: stg_wwi__orders
+    description: One row per sales order.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__customers')
+                field: customer_id
+
+      - name: backorder_order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__orders')
+                field: order_id
+
+  - name: stg_wwi__order_lines
+    description: One row per sales order line.
+    columns:
+      - name: order_line_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__orders')
+                field: order_id
+
+  - name: stg_wwi__invoices
+    description: One row per invoice.
+    columns:
+      - name: invoice_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__orders')
+                field: order_id
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__customers')
+                field: customer_id
+
+      - name: bill_to_customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__customers')
+                field: customer_id
+
+  - name: stg_wwi__invoice_lines
+    description: One row per invoice line.
+    columns:
+      - name: invoice_line_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_wwi__invoices')
+                field: invoice_id

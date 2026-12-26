@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_crm__account_customer_map
+    description: Standardized Salesforce account to WWI customer mapping.
+    columns:
+      - name: account_id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_salesforce__accounts')
+                field: account_id
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+  - name: stg_crm__opportunity_order_map
+    description: Standardized Salesforce opportunity to WWI order mapping.
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_salesforce__opportunities')
+                field: opportunity_id
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('fct_order_billing')
+                field: order_id

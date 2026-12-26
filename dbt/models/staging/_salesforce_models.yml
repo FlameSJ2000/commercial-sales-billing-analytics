@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_salesforce__accounts
+    description: Standardized Salesforce account data.
+    columns:
+      - name: account_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: account_name
+        data_tests:
+          - not_null
+
+  - name: stg_salesforce__opportunities
+    description: Standardized Salesforce opportunity data.
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: opportunity_name
+        data_tests:
+          - not_null
+
+      - name: account_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_salesforce__accounts')
+                field: account_id
+
+      - name: account_name
+        data_tests:
+          - not_null
+
+      - name: stage
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Qualify
+                  - Meet & Present
+                  - Propose
+                  - Negotiate
+                  - Closed Won
+                  - Closed Lost
+
+      - name: opportunity_amount
+        data_tests:
+          - not_null
+
+      - name: close_date
+        data_tests:
+          - not_null

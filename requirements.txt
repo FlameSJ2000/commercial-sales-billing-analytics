@@ -1,0 +1,5 @@
+# dbt transformation framework
+dbt-core==1.12.8
+
+# Snowflake adapter
+dbt-snowflake==1.12.6

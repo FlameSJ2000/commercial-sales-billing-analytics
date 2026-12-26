@@ -1,0 +1,37 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# dbt generated artifacts
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Credentials and local configuration
+profiles.yml
+.dbt/
+.env
+.env.*
+!.env.example
+
+# Database backup files
+*.bak
+*.mdf
+*.ldf
+
+# Raw dataset files
+dataset/**/*.csv
+dataset/**/*.parquet
+dataset/**/*.xlsx
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
