@@ -1,4 +1,11 @@
 # Commercial Sales & Billing Analytics
+![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927)
+![Snowflake](https://img.shields.io/badge/Snowflake-Data%20Warehouse-29B5E8)
+![dbt Core](https://img.shields.io/badge/dbt%20Core-Transformation-FF694B)
+![Salesforce](https://img.shields.io/badge/Salesforce-CRM-00A1E0)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811)
+[![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen)](LICENSE)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
 An end-to-end analytics project that tracks sales orders through invoicing and shows which records need follow-up from Sales or Billing. The project combines Microsoft Wide World Importers transactional data with a simulated Salesforce CRM dataset and delivers three Power BI report pages.
 
